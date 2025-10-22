@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import { useRouter } from 'vue-router'
+
 interface Props {
+  id: string
   name: string
   building: string
   floor?: string
@@ -8,6 +11,11 @@ interface Props {
 }
 
 const props = defineProps<Props>()
+const router = useRouter()
+
+const goToDetails = () => {
+  router.push(`/empresas/${props.id}`)
+}
 </script>
 
 <template>
@@ -22,7 +30,7 @@ const props = defineProps<Props>()
       <p class="desc">{{ description }}</p>
     </div>
     <div class="cta">
-      <button type="button" class="go" aria-label="Ver detalhes de {{ name }}">
+      <button type="button" class="go" @click="goToDetails" :aria-label="`Ver detalhes de ${name}`">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M9 6l6 6-6 6" />
         </svg>

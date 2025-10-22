@@ -60,8 +60,8 @@ const companies = computed(() => {
   // Search term filter
   if (currentFilters.value.searchTerm) {
     const term = currentFilters.value.searchTerm.trim().toLowerCase()
-    filtered = filtered.filter(c => 
-      c.name.toLowerCase().includes(term) || 
+    filtered = filtered.filter(c =>
+      c.name.toLowerCase().includes(term) ||
       c.description.toLowerCase().includes(term)
     )
   }
@@ -79,9 +79,9 @@ const handleFiltersChanged = (filters: SearchFilters) => {
 }
 
 // Export for external integration
-defineExpose({ 
-  setSearch(value: string) { 
-    currentFilters.value.searchTerm = value 
+defineExpose({
+  setSearch(value: string) {
+    currentFilters.value.searchTerm = value
   },
   handleFiltersChanged,
   companies: computed(() => companies.value),
@@ -95,12 +95,12 @@ defineExpose({
       <div class="spinner"></div>
       <p>Carregando empresas...</p>
     </div>
-    
+
     <div v-else-if="error" class="error-state">
       <p class="error-message">{{ error }}</p>
       <button @click="loadCompanies" class="retry-button">Tentar novamente</button>
     </div>
-    
+
     <div v-else class="list" role="list">
       <CompanyCard
         v-for="c in companies"
@@ -109,7 +109,7 @@ defineExpose({
         :building="c.building"
         :description="c.description"
       />
-      
+
       <div v-if="companies.length === 0" class="no-results">
         <p>Nenhuma empresa encontrada com os filtros aplicados.</p>
         <p>Tente ajustar os critérios de busca.</p>
@@ -119,7 +119,7 @@ defineExpose({
 </template>
 
 <style scoped>
-.companies-wrapper { 
+.companies-wrapper {
   display:flex; flex-direction:column; gap:1.2rem;
   flex:1 1 auto;
   min-height: 0;
@@ -178,8 +178,8 @@ defineExpose({
   background-color: #2563eb;
 }
 
-.list { 
-  display:flex; flex-direction:column; gap:2.4rem; padding-right: 1rem; 
+.list {
+  display:flex; flex-direction:column; gap:2.4rem; padding-right: 1rem;
   flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding-bottom:1rem;
   margin-top: 30px;
 }

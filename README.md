@@ -37,3 +37,8 @@ npm run build
 ```sh
 npm run lint
 ```
+## Limpar a cache
+
+```sh
+npm cache clean --force
+```
